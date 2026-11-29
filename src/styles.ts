@@ -12,7 +12,8 @@ const css =
   ':where([data-useanimations] path[stroke^="rgb"]:not([stroke="rgb(255,255,255)"])){stroke:var(--ua-stroke,currentColor)}' +
   ':where([data-useanimations] path[fill="rgb(0,0,0)"]){fill:var(--ua-fill,var(--ua-stroke,currentColor))}' +
   ':where([data-useanimations] path[stroke="rgb(255,255,255)"]){stroke:var(--ua-knockout,Canvas)}' +
-  ':where([data-useanimations] path[fill="rgb(255,255,255)"]){fill:var(--ua-knockout,Canvas)}';
+  ':where([data-useanimations] path[fill="rgb(255,255,255)"]){fill:var(--ua-knockout,Canvas)}' +
+  ':where([dir="rtl"] [data-useanimations][data-rtl-mirror="true"],[data-useanimations][dir="rtl"][data-rtl-mirror="true"]){transform:scaleX(-1)}';
 
 /** Adds the stylesheet once per document, or once per shadow root for icons inside one. */
 export const injectStyles = (element: Element): void => {
