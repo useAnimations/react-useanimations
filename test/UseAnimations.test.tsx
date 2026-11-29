@@ -246,4 +246,10 @@ describe('styling', () => {
     expect(onClick).toHaveBeenCalledTimes(1);
     expect(animation.calls).toEqual(['play:1']);
   });
+
+  it('sets data-rtl-mirror when mirrorInRtl is true for Arabic RTL layouts', () => {
+    const { container } = render(<UseAnimations animation={menu} mirrorInRtl />);
+    const wrapper = container.firstChild as HTMLElement;
+    expect(wrapper.getAttribute('data-rtl-mirror')).toBe('true');
+  });
 });
