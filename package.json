@@ -51,7 +51,7 @@
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "semver": "^7.7.3",
-    "vite-plus": "1.4.0"
+    "vite-plus": "1.5.1"
   },
   "peerDependencies": {
     "react": ">=18"
