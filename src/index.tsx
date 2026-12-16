@@ -19,6 +19,7 @@ export type EventProps = {
 
 export type AnimationProps = React.HTMLAttributes<HTMLElement> & {
   'data-useanimations': '';
+  'data-rtl-mirror'?: 'true';
   ref: (element: HTMLElement | null) => void;
   style: React.CSSProperties;
 };
@@ -26,6 +27,8 @@ export type AnimationProps = React.HTMLAttributes<HTMLElement> & {
 type OwnProps = {
   /** Icon imported from `react-useanimations/lib/<name>`, or `{ animationData, interaction }` for your own Lottie JSON. */
   animation: Animation;
+  /** Mirrors directional icons horizontally when inside an RTL (`dir="rtl"`) layout. */
+  mirrorInRtl?: boolean;
   /** Overrides the icon's default interaction, e.g. `'hover'` for an icon that normally plays on click. */
   interaction?: Interaction;
   /** For `click-toggle` icons: `true` shows the end state (e.g. a checked checkbox). Controlled: set it in `onClick`. */
@@ -90,6 +93,7 @@ const focusVisible = (element: Element) => {
 const UseAnimations = (props: UseAnimationsProps): React.ReactElement => {
   const {
     animation,
+    mirrorInRtl,
     interaction: interactionProp,
     active: activeProp,
     reverse,
@@ -251,6 +255,7 @@ const UseAnimations = (props: UseAnimationsProps): React.ReactElement => {
     role: labelled ? 'img' : undefined,
     ...other,
     'data-useanimations': '',
+    'data-rtl-mirror': mirrorInRtl ? 'true' : undefined,
     ref: setContainer,
     style: {
       display: 'inline-block',
